@@ -1,0 +1,139 @@
+baseURL: "https://www.u-haru.com/"
+languageCode: "ja-jp"
+title: "u-haru.com"
+theme: "PaperMod"
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+minify:
+  disableXML: true
+  minifyOutput: true
+
+params:
+  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+  title: u-haru.com
+  description: "homepage of u-haru"
+  keywords: [Blog, Portfolio, PaperMod]
+  author: u-haru
+  # images: ["<link or path of image for opengraph, twitter-cards>"]
+  DateFormat: "2006/2/2"
+  defaultTheme: auto # dark, light
+  disableThemeToggle: false
+
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: false
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  disableSpecial1stPost: false
+  disableScrollToTop: false
+  comments: false
+  hidemeta: false
+  hideSummary: false
+  showtoc: false
+  tocopen: false
+
+  assets:
+    # disableHLJS: true # to disable highlight.js
+    # disableFingerprinting: true
+    favicon: "/img/icon.png"
+    favicon16x16: "/img/favicon-16x16.png"
+    favicon32x32: "/img/favicon-32x32.png"
+    apple_touch_icon: "/img/icon.png"
+    safari_pinned_tab: "/img/icon.png"
+
+  label:
+    text: "Home"
+    icon: /img/icon.png
+    iconHeight: 35
+
+  # profile-mode
+  profileMode:
+    enabled: false # needs to be explicitly set
+    title: ExampleSite
+    subtitle: "This is subtitle"
+    imageUrl: "/img/icon.png"
+    imageWidth: 120
+    imageHeight: 120
+    imageTitle: my image
+    buttons:
+      - name: Posts
+        url: posts
+      - name: Tags
+        url: tags
+
+  # home-info mode
+  homeInfoParams:
+    Title: "[自己紹介](/about/)"
+    Content: >
+      ITエンジニア(元舞鶴高専生)。→ [About Me](/about/)
+
+  socialIcons:
+    - name: x
+      url: "https://x.com/8shkei"
+    - name: github
+      url: "https://github.com/u-haru"
+
+  analytics:
+    google:
+      SiteVerificationTag: "pub-7258478194483080"
+
+  cover:
+    hidden: true # hide everywhere but not in structured data
+    hiddenInList: true # hide on list pages and home
+    hiddenInSingle: true # hide on single page
+
+  editPost:
+    URL: "https://github.com/<path_to_repo>/content"
+    Text: "Suggest Changes" # edit text
+    appendFilePath: true # to append file path to Edit link
+
+  # for search
+  # https://fusejs.io/api/options.html
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
+    keys: ["title", "permalink", "summary", "content"]
+menu:
+  main:
+    - identifier: post
+      name: post
+      url: /post/
+      weight: 10
+    - identifier: about
+      name: about
+      url: /about/
+      weight: 11
+    - identifier: tags
+      name: tags
+      url: /tags/
+      weight: 20
+    - identifier: search # searchページの追加
+      name: search
+      url: search/
+      weight: 12
+# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
+pygmentsUseClasses: true
+markup:
+  highlight:
+    noClasses: false
+    # anchorLineNos: true
+    # codeFences: true
+    # guessSyntax: true
+    # lineNos: true
+    # style: monokai

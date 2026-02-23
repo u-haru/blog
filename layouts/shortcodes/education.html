@@ -1,0 +1,22 @@
+{{- $degree := .Get "degree" -}}
+{{- $institution := .Get "institution" -}}
+{{- $start := .Get "start" -}}
+{{- $end := .Get "end" -}}
+
+{{- $startLabel := $start -}}
+{{- if $start -}}
+  {{- $startLabel = dateFormat "2006.01" (time.AsTime $start) -}}
+{{- end -}}
+
+{{- $endLabel := "現在" -}}
+{{- if $end -}}
+  {{- $endLabel = dateFormat "2006.01" (time.AsTime $end) -}}
+{{- end -}}
+
+<div class="post-content">
+  <blockquote>
+    <p><strong>{{ $degree }}</strong></p>
+    <p>{{ $institution }}</p>
+    <p>{{ $startLabel }} - {{ $endLabel }}</p>
+  </blockquote>
+</div>
